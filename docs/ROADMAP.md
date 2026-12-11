@@ -3,23 +3,33 @@
 Update statuses only after inspecting code and running relevant validation. Documentation alone does not prove implementation.
 
 ## Overall status
-- Phase: Planning / foundation.
+- Phase: Foundation.
 - Current sprint: Sprint 01 — Foundation.
-- Implementation: Not yet verified beyond the initial README at documentation-baseline time.
-- Next: inspect repository tree and establish the minimal runnable foundation.
+- Current state: Initial application skeleton and health endpoint added to the repository.
+- Validation: Not yet executed in a local Python environment.
+- Next: clone the repository, install dependencies, run pytest, and fix any failures before closing Sprint 01.
 
 ## Sprint 01 — Foundation
 Goal: create a maintainable, runnable application skeleton.
-- Python project metadata and dependency management.
-- Minimal FastAPI application and health endpoint.
-- Central settings/configuration.
-- Placeholder-only .env.example; ignore real .env.
-- Basic logging and test setup.
-- Health endpoint test and accurate setup documentation.
 
-Acceptance: documented local setup works; app starts without provider keys; health endpoint succeeds; tests pass; no secrets committed; no unnecessary infrastructure.
+Deliverables:
+- [x] Python project metadata and dependency management (`pyproject.toml`).
+- [x] Minimal FastAPI application and health endpoint (`app/main.py`).
+- [x] Central settings/configuration (`app/core/config.py`).
+- [x] Placeholder-only `.env.example`; ignore real `.env`.
+- [ ] Basic structured logging (deferred until application logging needs are defined).
+- [x] Initial test setup and health endpoint test.
+- [x] Local setup instructions in README.
 
-Status: Not started / verify against repository.
+Acceptance:
+- [x] Application has no mandatory AI provider keys.
+- [x] Health endpoint implementation exists.
+- [ ] Documented local setup has been executed successfully.
+- [ ] Tests pass in a local environment.
+- [x] No real secrets added.
+- [x] No database, Redis, or other unnecessary infrastructure introduced.
+
+Status: **In progress — implementation added, runtime validation pending.**
 
 ## Sprint 02 — Data model and persistence
 Goal: persist research projects and normalized ads.
