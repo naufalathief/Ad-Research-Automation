@@ -19,21 +19,44 @@ This is the compact continuity record for ChatGPT and coding agents.
 - Priority: copywriting, while covering market, audience, psychology, creative/offer, and competitor intelligence.
 - AI candidates: Gemini API and Groq API free tiers; provider-neutral abstraction required.
 - Outputs: dashboard, PDF, XLSX, JSON.
-- Phase: planning/foundation.
+- Phase: foundation.
 - Current sprint: Sprint 01 — Foundation.
 
-## Verified implementation at documentation baseline
-Only the initial README was inspected before this documentation was added. No application code, dependencies, tests, or running endpoint have been verified. Do not assume any feature is implemented.
+## Verified repository state
+Repository default branch: main. Latest known commit at the time of this update is recorded in the GitHub commit history; inspect it again when resuming.
 
-## Next task
-Inspect the repository tree and implement the smallest runnable Sprint 01 foundation: Python project configuration, FastAPI app, settings, health endpoint, test, safe environment template, and setup instructions. The app must start without AI provider keys. Do not add PostgreSQL/Redis/pgvector until their sprint requires them.
+Added:
+- `pyproject.toml`: package metadata, runtime dependencies, and development test dependencies.
+- `.gitignore`: Python artifacts, virtual environments, local data, and real environment files.
+- `.env.example`: non-secret application settings only.
+- `app/main.py`: FastAPI application and GET /health endpoint.
+- `app/core/config.py`: centralized environment configuration with dotenv loading.
+- `tests/test_health.py`: initial health endpoint test.
+- README quick-start and test instructions.
+
+No database, AI provider, data acquisition, or research workflow has been implemented. No real API keys are required.
+
+## Validation status
+The GitHub repository contents were inspected, but a local Python runtime was not available through the GitHub repository operation. Therefore tests have **not** been executed and the app has not been runtime-verified.
+
+Run locally from the repository root:
+```bash
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+pytest
+uvicorn app.main:app --reload
+```
+Then verify GET http://127.0.0.1:8000/health returns HTTP 200 and JSON with status "ok".
+
+## Current next task
+Complete Sprint 01 validation. If tests pass, update this handoff and ROADMAP with the exact Python version, commands, and outcomes, then proceed to Sprint 02 design only. If tests fail, fix the smallest underlying issue and rerun tests.
 
 ## Work log
-### Documentation baseline
-- Added persistent project instructions, product context, architecture, decisions, roadmap, and handoff.
-- This documentation commit does not implement application features.
-- Tests: not applicable; documentation-only change.
-- Next: inspect repository and implement Sprint 01.
+### 2026-12-11 — Sprint 01 initial implementation
+- Added FastAPI app, settings, health endpoint, package metadata, environment template, ignore rules, and a test.
+- Added README setup instructions.
+- Tests: not run; execution environment was not available through the GitHub file operations. Do not mark Sprint 01 complete.
+- Next: run the documented setup and tests locally.
 
 ## Update after each meaningful session
 Record date/time and timezone, sprint/task, files changed, decisions, commands and exact test outcomes, blockers, current branch/commit if known, and one precise next action. Never say "done" without evidence.
