@@ -2,7 +2,7 @@
 
 AI-powered Meta Ad Library research and copywriting intelligence automation.
 
-**Status:** Planning / foundation. This repository currently documents the intended MVP; do not assume the application pipeline is implemented.
+**Status:** Sprint 01 — Foundation in progress. A minimal FastAPI application, configuration, health endpoint, and initial test have been added. Test execution has not yet been verified in a local environment.
 
 ## Product goal
 Turn legally accessible advertising data into structured intelligence about markets, advertisers, audiences, creative approaches, offers, and copywriting. The system should help answer:
@@ -22,6 +22,42 @@ The system must separate observed evidence, AI inference, and hypotheses. Ad pre
 - All intelligence dimensions, with copywriting as the primary focus.
 - Start with free-tier AI candidates (Gemini API and Groq API); provider integrations remain replaceable.
 - Intended outputs: dashboard, PDF, XLSX, and JSON.
+
+## Quick start
+
+Requirements: Python 3.12 or newer.
+
+```bash
+git clone https://github.com/naufalathief/Ad-Research-Automation.git
+cd Ad-Research-Automation
+
+python -m venv .venv
+# Windows PowerShell:
+.venv\Scripts\Activate.ps1
+# macOS/Linux:
+source .venv/bin/activate
+
+python -m pip install --upgrade pip
+python -m pip install -e ".[dev]"
+
+# Optional: create local environment configuration
+# Windows PowerShell: Copy-Item .env.example .env
+# macOS/Linux: cp .env.example .env
+
+uvicorn app.main:app --reload
+```
+
+Open:
+- Health check: http://127.0.0.1:8000/health
+- Interactive API docs: http://127.0.0.1:8000/docs
+
+Run tests:
+
+```bash
+pytest
+```
+
+The application does not require AI API keys or a database at this stage.
 
 ## Read these documents first
 1. [AGENTS.md](AGENTS.md) — persistent instructions for AI coding agents.
